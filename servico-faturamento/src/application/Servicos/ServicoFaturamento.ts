@@ -1,39 +1,33 @@
-import type { IPagamentoRepository } from '../../domain/Interfaces/IPagamentoRepository';
-import { IPagamentoRepositoryToken } from '../../domain/Interfaces/pagamento-repository.token';
 import { Injectable, Dependencies, Inject } from '@nestjs/common';
 import { RegistrarPagamentoDto } from '../DTO/RegistrarPagamentoDto';
 import { PagamentoPlanoServicoGestaoEvento } from '../Eventos/PagamentoPlanoServicoGestaoEvento'; 
 import { ClientProxy } from '@nestjs/microservices';
 import { Observable } from 'rxjs';
+import type { IPagamentoRepository } from '../../domain/Interfaces/IPagamentoRepository';
+import { IPagamentoRepositoryToken } from 'src/domain/Interfaces/pagamento-repository.token';
+import { Pagamento } from 'src/domain/Entidades/Pagamento';
+
+//import { PagamentoRepository } from 'src/adaptInterface/Persistencia/Repositorios/PagamentoRepository';
 
 @Injectable()
 @Dependencies('UMSERVICO') // ele possibilita a comunicacao com o broker
 export class ServicoFaturamento {
-    #cliente: ClientProxy;
-
     constructor(
-        cliente,
+        @Inject('UMSERVICO') private readonly clienteProxy: ClientProxy,
         @Inject(IPagamentoRepositoryToken) private readonly pagamentoRepository: IPagamentoRepository,
-    ) {
-        this.#cliente = cliente;
-    }
+    ) {}
 
-    /**
-     * cria um novo registro de pagamento e persiste no banco de dados do ServicoFaturamento.
-     */
-    async registrarPagamento(dadosEntrada: RegistrarPagamentoDto): Promise<void> {
-        
-        const { dia, mes, ano, codAss, valorPago } = dadosEntrada;
-        const dataPagamento = new Date(ano, mes - 1, dia);
+    async registrarPagamento(dadosEntrada: RegistrarPagamentoDto){
+        const { dia, mes, ano, valorPago, codAss } = dadosEntrada;
+        const dataPagamentoObj = new Date(ano, mes - 1, dia);
 
-        await this.pagamentoRepository.criar({
+        const novoPagamento: Omit<Pagamento, 'codigo'> = {
             valorPago: valorPago,
-            dataPagamento: dataPagamento,
             codAss: codAss,
-        });
+            dataPagamento: dataPagamentoObj,
+        };
 
-        // emissao de evento de notificacao para outros servicos
-        // this.enviarEventoPagamentoRegistrado(dadosEntrada);
+        return await this.pagamentoRepository.criar(novoPagamento);
     }
 
     /*
@@ -50,7 +44,7 @@ export class ServicoFaturamento {
         const pattern = 'PagamentoPlanoServicoGestao'; 
         const payload = new PagamentoPlanoServicoGestaoEvento(dia, mes, ano, codAss, valorPago); 
 
-        return this.#cliente.emit(pattern, payload);
+        return this.clienteProxy.emit(pattern, payload);
     }
 
     /*
@@ -67,6 +61,6 @@ export class ServicoFaturamento {
         const pattern = 'PagamentoPlanoServicoPlanosAtivos'; 
         const payload = new PagamentoPlanoServicoGestaoEvento(dia, mes, ano, codAss, valorPago); 
 
-        return this.#cliente.emit(pattern, payload);
+        return this.clienteProxy.emit(pattern, payload);
     }
 }

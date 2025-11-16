@@ -11,11 +11,16 @@ export class AppController {
   // registro pagamento
   // ----------------------------------------------------------------------
 
-  @Post('registrarpagamento')
+  /*@Post('registrarpagamento')
   @HttpCode(HttpStatus.NO_CONTENT)
   async registrarPagamento(
         @Body() dadosEntrada: RegistrarPagamentoDto
     ): Promise<void> {
+    return this.servicofaturamento.registrarPagamento();
+  }*/
+
+  @Post('registrarpagamento')
+  async registrarPagamento(@Body() dadosEntrada: RegistrarPagamentoDto) {
     return this.servicofaturamento.registrarPagamento(dadosEntrada);
   }
 
