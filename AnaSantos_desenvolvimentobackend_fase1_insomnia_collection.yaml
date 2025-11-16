@@ -1,0 +1,196 @@
+type: collection.insomnia.rest/5.0
+name: servico-gestao
+meta:
+  id: wrk_92d54517df664d87890620289d90a7f6
+  created: 1760402360147
+  modified: 1762107780910
+  description: ""
+collection:
+  - url: http://localhost:3000/gestao/planos
+    name: "Listar planos "
+    meta:
+      id: req_38446577b92f465b861ef02a1bca6c8e
+      created: 1760741265932
+      modified: 1762111382910
+      isPrivate: false
+      description: ""
+      sortKey: -1760741265932
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/assinaturas
+    name: Criar assinatura
+    meta:
+      id: req_f68e853d7bed4baba6f535848abb3fed
+      created: 1760741273621
+      modified: 1762625430138
+      isPrivate: false
+      description: ""
+      sortKey: -1760741273621
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+             "codCli": 123,
+             "codPlano": 456,
+        	   "custoFinal": 10.00,
+        	   "descricao": "clienteXYZ-anasantos"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/clientes
+    name: Listar clientes
+    meta:
+      id: req_e1dc9e1ba9ce4aebb2ce41cd70bbfd9b
+      created: 1762111324126
+      modified: 1762111375886
+      isPrivate: false
+      description: ""
+      sortKey: -1760740556157
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/planos/1001
+    name: Atualizar custo mensal do plano
+    meta:
+      id: req_c825277d05194736b0c91925ce3e55fe
+      created: 1762111610785
+      modified: 1762624382402
+      isPrivate: false
+      description: ""
+      sortKey: -1762111610785
+    method: PATCH
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	   "custoMensal": 50.00
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/assinaturas/todos
+    name: Lista assinaturas filtrado por tipo
+    meta:
+      id: req_8c87da18761643029e7b1a770e254b27
+      created: 1762113974166
+      modified: 1762622514905
+      isPrivate: false
+      description: ""
+      sortKey: -1760571926600.5
+    method: GET
+    body:
+      mimeType: application/json
+      text: ""
+    parameters:
+      - id: pair_26bf88e1913543649c4a74edfc2e41f2
+        name: tipo
+        value: TODOS
+        description: ""
+        disabled: true
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/assinaturascliente/2001
+    name: Lista assinaturas filtrado pelo cliente
+    meta:
+      id: req_1dae7508e27b4fdfbd3e9ef0aa6a0659
+      created: 1762113987427
+      modified: 1762614788600
+      isPrivate: false
+      description: ""
+      sortKey: -1760487611822.25
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:3000/gestao/assinaturasplano/1001
+    name: Lista assinaturas filtrado por plano
+    meta:
+      id: req_f621b359fc3f461cbe388db71f66c625
+      created: 1762113995401
+      modified: 1762614696874
+      isPrivate: false
+      description: ""
+      sortKey: -1760445454433.125
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.6.1
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_fa3fc797c77ffd129eeca14e69fe947cead76cc1
+    created: 1760402360161
+    modified: 1760402360161
+environments:
+  name: Base Environment
+  meta:
+    id: env_fa3fc797c77ffd129eeca14e69fe947cead76cc1
+    created: 1760402360157
+    modified: 1760402360157
+    isPrivate: false
