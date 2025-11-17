@@ -9,9 +9,9 @@ interface QueryParams {
 type DbResult = RowDataPacket[] | OkPacket | any; 
 
 /**
- * Executa uma consulta SQL com parametros opcionais.
- * @param params Objeto contendo a query SQL e os valores.
- * @returns O resultado da consulta (linhas, metadados, etc.).
+ * executa uma consulta SQL com parametros opcionais
+ * @param params obj contendo a query SQL e os valores
+ * @returns o resultado da consulta (linhas, metadados, etc.)
  */
 export async function query({ query, values = [] }: QueryParams): Promise<DbResult> {
     const connectionConfig: ConnectionOptions = {
@@ -36,6 +36,6 @@ export async function query({ query, values = [] }: QueryParams): Promise<DbResu
         if (error instanceof Error) {
             throw new Error(error.message);
         }
-        throw new Error('Erro desconhecido na execucao da query.');
+        throw new Error('Erro desconhecido na execucao da query');
     }
 }

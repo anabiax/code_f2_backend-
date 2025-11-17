@@ -10,7 +10,7 @@ export class AppController {
 
   @EventPattern('PagamentoPlanoServicoPlanosAtivos')
   observaEventoPlanoPagamento(@Payload() dadosPagamento: PagamentoPlanoDto) {
-    return this.servicoPlanosAtivos.handlePagamentoPlanoServicoPlanosAtivos(dadosPagamento);
+      return this.servicoPlanosAtivos.handlePagamentoPlanoServicoPlanosAtivos(dadosPagamento);
   }
 
   // ----------------------------------------------------------------------
@@ -20,12 +20,12 @@ export class AppController {
     @ApiOperation({ summary: 'Retorna se plano questionado permanece ativo' }) 
     @ApiResponse({ 
       status: 200, 
-      description: 'Retorna true se sim, false se nao (Booleano)',
+      description: 'Retorna true se sim, false se nao (booleano)',
       type: Boolean
     })
   async verificarPlanoAtivo(
       @Param('codass', ParseIntPipe) codAssinatura: number, 
-  ): Promise<boolean> { 
+  ): Promise<boolean> {
     return this.servicoPlanosAtivos.verificarPlanoAtivo(codAssinatura);
   }
 }

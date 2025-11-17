@@ -25,9 +25,7 @@ import { IPagamentoRepositoryToken } from '../../../domain/Interfaces/pagamento-
   controllers: [AppController],
   providers: [
     {
-      // O que o construtor do ServicoFaturamento pede: IPagamentoRepositoryToken
       provide: IPagamentoRepositoryToken,
-      // O que o NestJS deve fornecer: uma instância de PagamentoRepository
       useClass: PagamentoRepository,
     },
     ServicoFaturamento,

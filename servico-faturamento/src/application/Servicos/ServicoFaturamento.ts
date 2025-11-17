@@ -7,8 +7,6 @@ import type { IPagamentoRepository } from '../../domain/Interfaces/IPagamentoRep
 import { IPagamentoRepositoryToken } from 'src/domain/Interfaces/pagamento-repository.token';
 import { Pagamento } from 'src/domain/Entidades/Pagamento';
 
-//import { PagamentoRepository } from 'src/adaptInterface/Persistencia/Repositorios/PagamentoRepository';
-
 @Injectable()
 @Dependencies('UMSERVICO') // ele possibilita a comunicacao com o broker
 export class ServicoFaturamento {

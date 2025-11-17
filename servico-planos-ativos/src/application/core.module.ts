@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { ServicoPlanosAtivos } from './Servicos/ServicoPlanosAtivos';
-
 import { PersistenceModule } from '../adaptInterface/Persistencia/persistence.module';
 
 @Module({

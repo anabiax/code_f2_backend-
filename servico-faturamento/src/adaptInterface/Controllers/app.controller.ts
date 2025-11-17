@@ -1,7 +1,6 @@
 import { ServicoFaturamento } from '../../application/Servicos/ServicoFaturamento';
 import { RegistrarPagamentoDto } from '../../application/DTO/RegistrarPagamentoDto';
-import { Controller, Post, Body, Param, HttpCode, HttpStatus } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiParam, ApiBody } from '@nestjs/swagger';
+import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
 
 @Controller()
 export class AppController {
@@ -11,15 +10,8 @@ export class AppController {
   // registro pagamento
   // ----------------------------------------------------------------------
 
-  /*@Post('registrarpagamento')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  async registrarPagamento(
-        @Body() dadosEntrada: RegistrarPagamentoDto
-    ): Promise<void> {
-    return this.servicofaturamento.registrarPagamento();
-  }*/
-
   @Post('registrarpagamento')
+  @HttpCode(HttpStatus.NO_CONTENT)
   async registrarPagamento(@Body() dadosEntrada: RegistrarPagamentoDto) {
     return this.servicofaturamento.registrarPagamento(dadosEntrada);
   }
